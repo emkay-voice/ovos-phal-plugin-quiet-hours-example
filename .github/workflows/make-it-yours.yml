@@ -1,0 +1,35 @@
+# When you make a repository from this template ("Use this template"), this
+# runs once and makes the plugin yours: the package, the plugin's name and the
+# links get your repository's name, then this file deletes itself.
+#
+#   repository  you/night-mode            ->  ovos-phal-plugin-night-mode
+#   repository  you/ovos-phal-plugin-x    ->  ovos-phal-plugin-x
+name: Make it yours
+on: [push]
+permissions:
+  contents: write
+jobs:
+  rename:
+    if: github.repository != 'emkay-voice/ovos-phal-plugin-quiet-hours-example'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename the plugin after this repository
+        run: |
+          repo="${GITHUB_REPOSITORY#*/}"
+          name="$(echo "$repo" | tr '[:upper:]_ ' '[:lower:]--')"
+          case "$name" in ovos-phal-plugin-*) ;; *) name="ovos-phal-plugin-$name" ;; esac
+          module="${name//-/_}"
+          git mv ovos_phal_plugin_quiet_hours_example "$module"
+          grep -rlI --exclude-dir=.git -e ovos-phal-plugin-quiet-hours-example -e ovos_phal_plugin_quiet_hours_example . \
+            | xargs sed -i \
+                -e "s#emkay-voice/ovos-phal-plugin-quiet-hours-example#$GITHUB_REPOSITORY#g" \
+                -e "s#ovos_phal_plugin_quiet_hours_example#$module#g" \
+                -e "s#ovos-phal-plugin-quiet-hours-example#$name#g"
+          sed -i "s#^authors = .*#authors = [{name = \"$GITHUB_REPOSITORY_OWNER\"}]#" pyproject.toml
+          git rm -q .github/workflows/make-it-yours.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Make the plugin mine: $name"
+          git push

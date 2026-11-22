@@ -46,6 +46,11 @@ checks the clock arithmetic and the volume messages without OVOS running.
 On an OVOS device: `pip install .` where OVOS' PHAL service runs, and
 restart it.
 
+When you make a repository from this template ("Use this template"), a
+small workflow renames the plugin after your repository – package, plugin
+name, links and author – and then removes itself. *Emkay: New skill* in
+VS Code does the same when you pick this template.
+
 ## Try changing
 
 - the times and how quiet it gets (`DEFAULTS`, or the settings above);
