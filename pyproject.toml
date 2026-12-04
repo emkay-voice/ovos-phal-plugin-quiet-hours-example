@@ -27,6 +27,7 @@ test = ["pytest", "ovos-utils"]
 
 [project.urls]
 Homepage = "https://github.com/emkay-voice/ovos-phal-plugin-quiet-hours-example"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-phal-plugin-quiet-hours-example/main/icon.png"
 
 # how OpenVoiceOS finds the plugin: "<plugin name>" = "<package>:<class>"
 [project.entry-points."opm.phal"]

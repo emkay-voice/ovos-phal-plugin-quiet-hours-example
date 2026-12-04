@@ -1,4 +1,4 @@
-# Quiet hours – an OpenVoiceOS PHAL plugin
+# <img src='icon.png' card_color='#22a7f0' width='50' height='50' style='vertical-align:bottom'/> Quiet hours – an OpenVoiceOS PHAL plugin
 
 The device turns its voice down in the evening and back up in the morning:
 from 22:00 it remembers how loud it was and goes down to 20 %, and at 07:00
@@ -62,3 +62,7 @@ VS Code does the same when you pick this template.
 Plugins that need the device's hardware (sound cards, GPIO pins, system
 services) can't run in a browser; ones like this, that only use the bus
 and the network, can.
+
+## License
+
+Apache-2.0
