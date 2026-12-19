@@ -1,0 +1,30 @@
+# The bus messages this plugin sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+# A plugin made from this template: change these to your own messages.
+
+emits:
+  mycroft.volume.get:
+    when: quiet hours begin – asks how loud the device is, to remember it
+    reply: mycroft.volume.get.response
+  mycroft.volume.set:
+    when: quiet hours begin (down to the quiet volume) and end (back to the volume it had)
+    data:
+      percent: 0.0–1.0
+      play_sound: false
+  ovos.quiet_hours.started:
+    when: quiet hours have begun
+  ovos.quiet_hours.ended:
+    when: quiet hours have ended
+  ovos.quiet_hours.status.response:
+    when: the answer to ovos.quiet_hours.status
+    data:
+      quiet: whether it is quiet hours now
+      start: when they begin (HH:MM)
+      end: when they end (HH:MM)
+      volume: the quiet volume, in percent
+listens:
+  mycroft.volume.get.response:
+    does: 'the device says how loud it is: remembers it, then turns it down'
+  ovos.quiet_hours.status:
+    does: answers whether it is quiet hours now, and the settings
+    reply: ovos.quiet_hours.status.response
